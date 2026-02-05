@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- React -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel (so JSX works) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const NO_PHRASES = [
+      "No 💔",
+      "مو كيفك",
+      "بنصير كبلز حلوين",
+      "جربي شنو خسرانه",
+      "يلا عاد",
+      "جربي قلت",
+      "يلا ياحلووووه"
+    ];
+
+    function App() {
+      const [noClicks, setNoClicks] = React.useState(0);
+      const [isValentine, setIsValentine] = React.useState(false);
+
+      const yesButtonSize = (noClicks * 20) + 16;
+
+      const firstImg =
+        "https://media.tenor.com/VIChDQ6ejRQAAAAj/jumping-bear-hearts-no-png.gif";
+
+      const secondImg =
+        "https://media.tenor.com/f1xnRxTRxLAAAAAj/bears-with-kisses-bg.gif";
+
+      return (
+        <div style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "100vh",
+          fontFamily: "Arial",
+          textAlign: "center"
+        }}>
+          {!isValentine ? (
+            <>
+              <img src={firstImg} />
+
+              <h1>Will you be my Valentine marooma ? 💘</h1>
+
+              <div>
+                <button
+                  onClick={() => setIsValentine(true)}
+                  style={{
+                    fontSize: yesButtonSize + "px",
+                    margin: "10px",
+                    padding: "10px 20px",
+                    backgroundColor: "green",
+                    color: "white",
+                    border: "none",
+                    borderRadius: "5px",
+                    cursor: "pointer"
+                  }}
+                >
+                  Yes
+                </button>
+
+                <button
+                  onClick={() => setNoClicks(noClicks + 1)}
+                  style={{
+                    fontSize: "16px",
+                    margin: "10px",
+                    padding: "10px 20px",
+                    backgroundColor: "red",
+                    color: "white",
+                    border: "none",
+                    borderRadius: "5px",
+                    cursor: "pointer"
+                  }}
+                >
+                  {noClicks === 0
+                    ? "No"
+                    : NO_PHRASES[Math.min(noClicks - 1, NO_PHRASES.length - 1)]}
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <img src={secondImg} />
+              <h1 style={{ fontSize: "48px", color: "pink" }}>
+                يالبيييه 💖🎉
+              </h1>
+            </>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
